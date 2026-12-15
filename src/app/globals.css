@@ -1,26 +1,197 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* "One baseline": a multi-script type specimen. Five writing systems share one line.
+   Ground warm white, ink navy, teal + vermilion accents, gold for hairline guides only. */
+@theme {
+  --color-paper: #f6eddd;
+  --color-sheet: #fcfaf5;
+  --color-sheet-2: #efe8da;
+  --color-navy: #14213d;
+  --color-navy-soft: #43506b;
+  --color-teal: #0f6e64;
+  --color-teal-deep: #0a4f48;
+  --color-teal-wash: #d6e7e2;
+  --color-orange: #c8553d;
+  --color-orange-ink: #a8402b;
+  --color-overprint: #9b2f22;
+  --color-gold: #c9a227;
+  --color-rule: rgb(20 33 61 / 0.14);
+  --color-guide: rgb(201 162 39 / 0.45);
+  --color-tape: transparent;
+
+  --font-display: var(--font-tiro), "Tiro Bangla", serif;
+  --font-sans: var(--font-anek), "Anek Bangla", system-ui, sans-serif;
+  --font-hand: var(--font-tiro), "Tiro Bangla", serif;
+
+  --ease-ink: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
+    font-synthesis: none; /* Tiro has one weight: never fake-bold it */
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-navy);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+  }
+  /* aged paper (from the deck's own artwork) behind the whole site; fixed so it never tiles or seams */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--color-paper) url("/art/paper.webp") center / cover no-repeat;
+  }
+  ::selection { background: var(--color-teal); color: var(--color-sheet); }
+  :focus-visible { outline: 2.5px solid var(--color-orange); outline-offset: 3px; border-radius: 3px; }
+  a { text-underline-offset: 0.22em; text-decoration-thickness: 1.5px; }
+  h1, h2 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; letter-spacing: -0.01em; }
+  h3 { font-family: var(--font-sans); text-wrap: balance; line-height: 1.3; }
+  p { text-wrap: pretty; }
+  html { scrollbar-color: var(--color-navy-soft) var(--color-paper); }
+  input[type="range"] { accent-color: var(--color-teal); }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer components {
+  /* ---- script words ---- */
+  .script-ar { font-family: var(--font-arabic), "Amiri", serif; font-size: 1.3em; line-height: 1; }
+  .script-deva { font-family: var(--font-deva), "Tiro Devanagari Sanskrit", serif; }
+  .script-brahmi { font-family: var(--font-brahmi), "Noto Sans Brahmi", sans-serif; }
+  .script-latin { font-family: var(--font-tiro), serif; font-style: italic; }
+  .script-bn { font-family: var(--font-tiro), serif; }
+
+  /* ---- retired khata pieces, neutralised so remaining markup reads clean ---- */
+  .khata { --margin-x: 0px; position: relative; }
+  .khata-pad { padding-left: clamp(1.25rem, 5vw, 3rem); padding-right: clamp(1.25rem, 5vw, 3rem); }
+  .tape { display: none; }
+  .torn-top { border-top: 1px solid var(--color-rule); }
+  .hand { font-family: var(--font-display); line-height: 1.4; }
+
+  .polaroid {
+    background: var(--color-sheet);
+    padding: 0.45rem;
+    border-radius: 0.4rem;
+    box-shadow: 0 0 0 1px var(--color-rule), 0 18px 36px -24px rgb(20 33 61 / 0.45);
+    rotate: 0deg !important;
+  }
+
+  .ink-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.4rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    transition: transform 0.25s var(--ease-ink), box-shadow 0.25s var(--ease-ink), background-color 0.2s;
+  }
+  .ink-btn-primary { background: var(--color-navy); color: var(--color-sheet); box-shadow: 0 10px 22px -12px rgb(20 33 61 / 0.8); }
+  .ink-btn-primary:hover { background: var(--color-teal-deep); transform: translateY(-1px); }
+  .ink-btn-primary:active { transform: translateY(1px); }
+  .ink-btn-ghost { color: var(--color-navy); box-shadow: inset 0 0 0 1.5px var(--color-navy); }
+  .ink-btn-ghost:hover { background: rgb(20 33 61 / 0.06); }
+
+  /* verdict label: a clean specimen tag */
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.15rem 0.65rem 0.1rem;
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+    white-space: nowrap;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---- scroll reveal fallback (when JS is off; GSAP ScrollChoreography takes over under .js) ---- */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.js) .settle, html:not(.js) .settle-tilt { animation: settle linear both; animation-timeline: view(); animation-range: entry 5% entry 55%; }
+  }
+}
+@keyframes settle {
+  from { opacity: 0; transform: translateY(24px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---- incident map: clean engraved look ---- */
+.ink-map .district {
+  fill: var(--color-teal);
+  fill-opacity: calc(var(--tone) * 0.92);
+  stroke: var(--color-sheet);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: fill 0.25s, fill-opacity 0.35s;
+}
+.ink-map .map-grain { display: none; }
+.ink-map .river {
+  fill: none;
+  stroke: #e9f1ee;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.ink-map .division-line {
+  fill: none;
+  stroke: var(--color-navy);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.js .ink-map:not([data-drawn]) { opacity: 0; animation: map-fallback 0s 2.5s forwards; }
+@keyframes map-fallback { to { opacity: 1; } }
+.ink-map[data-zoomed] { mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, black 62%, transparent 100%); }
+
+/* ---- harmony stories map: warmer, hopeful sage & gold palette ---- */
+.harmony-map .district {
+  fill: #2a8a78;
+  fill-opacity: calc(var(--tone) * 0.78);
+  stroke: #fcf8ee;
+  stroke-width: 1;
+  transition: fill 0.3s, fill-opacity 0.35s;
+}
+.harmony-map .river {
+  stroke: #f6e7c1;
+  stroke-width: 2.8;
+}
+.harmony-map .division-line {
+  stroke: #8a6a12;
+  stroke-width: 1.5;
+  stroke-opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* hero watercolor: feather every edge into the page so it never reads as a pasted rectangle */
+.hero-photo {
+  mask-image:
+    linear-gradient(to bottom, transparent 0, black 22%, black 85%, transparent 100%),
+    linear-gradient(to right, transparent 0, black 10%, black 90%, transparent 100%);
+  mask-composite: intersect;
+}
+/* desktop hero painting: soften only the bottom into the next section */
+.hero-bleed {
+  mask-image:
+    linear-gradient(to bottom, transparent 0, black 12%, black 86%, transparent 100%),
+    linear-gradient(to right, transparent 0, black 14%);
+  mask-composite: intersect;
 }

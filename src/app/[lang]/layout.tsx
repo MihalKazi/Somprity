@@ -1,0 +1,64 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { Tiro_Bangla, Anek_Bangla, Amiri, Tiro_Devanagari_Sanskrit, Noto_Sans_Brahmi } from "next/font/google";
+import "../globals.css";
+import { hasLocale, href, locales } from "@/lib/i18n";
+import { getDictionary } from "@/i18n/dict";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { SmoothScroll } from "@/components/smooth-scroll";
+import { ScrollChoreography } from "@/components/scroll-choreography";
+import { ScrollTop } from "@/components/scroll-top";
+import { MarginGutters } from "@/components/margin-gutters";
+import { InkFilters } from "@/components/ink-filters";
+
+// Display: Tiro Bangla (Tiro's Bangla, Devanagari and Latin were drawn to sit together).
+const tiro = Tiro_Bangla({ subsets: ["bengali", "latin"], weight: "400", style: ["normal", "italic"], variable: "--font-tiro", display: "swap" });
+const anek = Anek_Bangla({ subsets: ["bengali", "latin"], variable: "--font-anek", axes: ["wdth"], display: "swap" });
+// Script words only: not preloaded, so they never block first paint.
+const amiri = Amiri({ subsets: ["arabic"], weight: ["400", "700"], variable: "--font-arabic", display: "swap", preload: false });
+const deva = Tiro_Devanagari_Sanskrit({ subsets: ["devanagari"], weight: "400", variable: "--font-deva", display: "swap", preload: false });
+const brahmi = Noto_Sans_Brahmi({ subsets: ["brahmi"], weight: "400", variable: "--font-brahmi", display: "swap", preload: false });
+
+export function generateStaticParams() {
+  return locales.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) return {};
+  const d = getDictionary(lang);
+  return {
+    metadataBase: new URL(process.env.SITE_URL ?? "https://somprity.org"),
+    title: d.meta.title,
+    description: d.meta.description,
+    alternates: { canonical: href(lang, "/"), languages: { bn: "/", en: "/en" } },
+    openGraph: { title: d.meta.title, description: d.meta.description, siteName: "Somprity", locale: lang === "bn" ? "bn_BD" : "en_GB", images: ["/art/faiths-map.webp"] },
+  };
+}
+
+export const viewport: Viewport = { themeColor: "#f4eddf" };
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const d = getDictionary(lang);
+  return (
+    <html lang={lang} suppressHydrationWarning className={`${tiro.variable} ${anek.variable} ${amiri.variable} ${deva.variable} ${brahmi.variable}`}>
+      <body className="min-h-dvh antialiased">
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <InkFilters />
+        <MarginGutters />
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded focus:bg-navy focus:px-4 focus:py-2 focus:text-sheet">
+          {d.nav.skip}
+        </a>
+        <SmoothScroll />
+        <ScrollChoreography />
+        <SiteHeader lang={lang} d={d.nav} />
+        <main id="main">{children}</main>
+        <SiteFooter lang={lang} d={d} />
+        <ScrollTop label={lang === "bn" ? "উপরে ফিরুন" : "Back to top"} />
+      </body>
+    </html>
+  );
+}

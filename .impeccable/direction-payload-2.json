@@ -1,0 +1,61 @@
+{
+  "title": "Somprity: the scripts world",
+  "question": "Both use Arabic, Devanagari (Sanskrit), Brahmi, English/Latin and Bangla as WORDS only (peace, truth, harmony), never verses as decoration. Deck watercolor art stays.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "One baseline",
+      "kicker": "THE ROLL",
+      "lineage": "A multi-script type specimen: five writing systems set on one shared baseline",
+      "thesis": "Five scripts, one line: every page is built on a single baseline that Arabic, Devanagari, Brahmi, Latin and Bangla all sit on together. Harmony as typography.",
+      "palette": ["#F6F1E7", "#14213D", "#0F6E64", "#C8553D", "#C9A227"],
+      "materials": ["huge display words in each script", "hairline baseline + x-height guides", "deck watercolor art in clean frames", "ink-gold accents"],
+      "viewport": "Hero: one enormous baseline across the screen; سلام · शान्ति · 𑀲𑀦𑁆𑀢𑀺 · Peace · সম্প্রীতি write themselves onto it one after another, then settle into 'শেয়ার করার আগে, যাচাই করুন'. Deck art of the three men framed to the right.",
+      "risk": "Needs 5 extra display fonts (Arabic, Devanagari, Brahmi, Latin); loaded only for the few display words to keep phones fast.",
+      "raised": [
+        {"from": "Variable font specimen", "raise": "Live type: a slider/scroll morphs the word 'peace' between the five scripts and weights, so visitors play with the scripts."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Illuminated manuscript",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Illuminated pages across traditions: Quran margins, Sanskrit palm leaves, Gospel books, Pali manuscripts",
+      "thesis": "Every section is a page with gold-ruled margins where the five scripts appear as illuminated headings and marginal words.",
+      "palette": ["#F3EAD3", "#1B2A4A", "#7A1F1F", "#B8892F", "#2E6B5E"],
+      "materials": ["gold rules and margins", "illuminated initials", "vellum texture", "deck art as miniatures"],
+      "viewport": "Hero page with gold double rule frame, 'সম্প্রীতি' as illuminated heading, the five words of peace in the margins, deck art as a framed miniature.",
+      "risk": "Most familiar 'heritage' look; heavy ornament can feel old and religious-looking rather than youthful."
+    },
+    {
+      "id": "challenger-specimen",
+      "label": "Variable font specimen",
+      "verdict": "declined",
+      "lineage": "interactive type specimens",
+      "palette": ["#FFFFFF", "#111111", "#E63B2E"],
+      "materials": ["giant glyph", "axis sliders"],
+      "thesis": "A giant letter morphing under a slider.",
+      "viewport": "One glyph fills the screen.",
+      "case": "Too abstract alone for incident data; its live-type play is folded into One baseline.",
+      "kept": "Live morphing type as the signature interaction.",
+      "risk": "Tool-like, cold.",
+      "hero": "https://impeccable.style/worlds/cards/variable-font-specimen-hero.webp"
+    },
+    {
+      "id": "challenger-tanaka",
+      "label": "Flat-plane poster",
+      "verdict": "declined",
+      "lineage": "Ikko Tanaka posters",
+      "palette": ["#F2EDE4", "#D3402B", "#1F2F6B", "#D9A72B"],
+      "materials": ["flat color planes"],
+      "thesis": "Figures from flat planes.",
+      "viewport": "Poster grid.",
+      "case": "Beautiful but fights the watercolor art the team wants to keep.",
+      "kept": "Confident flat color fields for section grounds.",
+      "risk": "Clashes with deck art.",
+      "hero": "https://impeccable.style/worlds/cards/tanaka-plane-portrait-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "steer": true
+}

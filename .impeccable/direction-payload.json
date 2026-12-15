@@ -1,0 +1,73 @@
+{
+  "title": "Somprity: choose the design world",
+  "question": "All three keep your proposal deck's colors, paper and watercolor illustrations. Pick the structure and signature details layered on top.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Khata field notebook",
+      "kicker": "THE ROLL",
+      "lineage": "Bangladeshi school exercise khata, turned into a field reporter's notebook",
+      "thesis": "Every student knows the ruled khata; Somprity is the notebook where claims get checked before they're shared.",
+      "palette": ["#F3ECDD", "#1D3461", "#2E6E68", "#E2703A", "#C8402F"],
+      "materials": ["ruled paper with red margin line", "taped-in polaroids (deck art)", "rubber ink stamps", "3 Riso spot inks"],
+      "viewport": "Ruled khata page: red margin on left, big Bangla headline written on the lines, the living ink map taped onto the page spread with pins and an ink thread to a polaroid incident card.",
+      "risk": "Can feel school-ish if overdone; ruled lines must stay quiet behind content.",
+      "raised": [
+        {"from": "Risograph web system", "raise": "Only three spot inks (teal, navy, orange) that multiply where they overlap; nothing else gets color."},
+        {"from": "Village coffeehouse identity", "raise": "Verdicts land as a pressed rubber stamp with a short ink bleed."}
+      ],
+      "hero": "design/source/pptx-media/image20.png"
+    },
+    {
+      "id": "model-pick",
+      "label": "Nakshi kantha",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "Bengali nakshi kantha quilts: many old cloths stitched into one",
+      "thesis": "Many threads, one cloth: running stitches are the system, binding districts, faiths and stories.",
+      "palette": ["#F3ECDD", "#1D3461", "#2E6E68", "#E2703A", "#D9A441"],
+      "materials": ["running-stitch lines", "kantha corner motifs", "deck watercolor art"],
+      "viewport": "Headline in a stitched frame; map districts outlined in running stitch, a thread sews each pin to its incident card.",
+      "risk": "Most decorative; stitching motifs are familiar from craft and NGO sites, and data must stay clear.",
+      "hero": "design/source/pptx-media/image11.png"
+    },
+    {
+      "id": "challenger-riso",
+      "label": "Riso print zine",
+      "verdict": "competitive",
+      "lineage": "risograph-printed zines and protest posters",
+      "thesis": "Each page a two-ink Riso print; overlapping inks bloom a third color.",
+      "palette": ["#F3ECDD", "#1D3461", "#E2703A", "#2E6E68"],
+      "materials": ["spot-ink layers", "halftone grain", "slight misregistration"],
+      "viewport": "Bold condensed Bangla headline in orange over navy map shape, inks overlapping, grain everywhere.",
+      "case": "Close to the deck's woodcut look and loved by youth; loses on calm, trustworthy tone for incident data.",
+      "risk": "Too playful for sober incident reporting.",
+      "hero": "https://impeccable.style/worlds/cards/risograph-web-system-hero.webp"
+    },
+    {
+      "id": "challenger-coffeehouse",
+      "label": "Earthy woodcut identity",
+      "verdict": "declined",
+      "lineage": "90s earthy corporate identity",
+      "thesis": "Woodcut marks on torn kraft paper.",
+      "palette": ["#B5532F", "#6B7B3A", "#D9A441", "#C9B48A"],
+      "materials": ["kraft paper", "woodcut sun mark"],
+      "viewport": "Torn kraft strips with a centered woodcut mark.",
+      "case": "Duplicates the deck's torn paper but drifts to olive/terracotta, off-brand.",
+      "kept": "Ink-stamp press motion with brief bleed.",
+      "risk": "Generic organic-brand look.",
+      "hero": "https://impeccable.style/worlds/cards/brand-identity-canon-village-coffeehouse-identity-hero.webp"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "label": "Deck dossier, played straight",
+    "thesis": "The proposal deck turned directly into a website.",
+    "palette": ["#F3ECDD", "#1D3461", "#2E6E68", "#E2703A"],
+    "materials": ["torn-paper panels", "polaroid cards", "watercolor art", "ink map"],
+    "viewport": "Torn-paper text panel left, watercolor illustration right, then map + incident panel + cards like slide 3.",
+    "risk": "Closest to the common warm-paper look; least distinct.",
+    "hero": "design/source/pptx-media/image5.png"
+  },
+  "steer": true
+}
