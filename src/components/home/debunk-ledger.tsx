@@ -118,7 +118,7 @@ export function DebunkLedger({ lang, d, items }: { lang: Locale; d: L; items: De
             <figure className="settle-tilt relative mx-auto mt-10 hidden w-[82%] lg:block" style={{ ["--tilt" as string]: "-2deg" }}>
               <div className="polaroid">
                 <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-3" aria-hidden />
-                <Image src="/art/v-books.webp" alt="" width={552} height={540} sizes="26vw" className="h-auto w-full" />
+                <Image src="/art/ledger-books.webp" alt="" width={720} height={720} sizes="26vw" className="h-auto w-full mix-blend-multiply" />
               </div>
             </figure>
           </div>

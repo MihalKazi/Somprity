@@ -6,10 +6,10 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const FRAMES = [
-  { src: "/art/youth-table.webp", w: 1072, h: 691 },
-  { src: "/art/reel-photos.webp", w: 1152, h: 581 },
-  { src: "/art/community-board.webp", w: 672, h: 681 },
-  { src: "/art/polaroid-river.webp", w: 440, h: 291 },
+  { src: "/art/reel-youth.webp", w: 900, h: 600 },
+  { src: "/art/reel-story.webp", w: 900, h: 600 },
+  { src: "/art/reel-neighbours.webp", w: 900, h: 600 },
+  { src: "/art/reel-river.webp", w: 900, h: 600 },
 ];
 
 /** A strip of film frames that drifts sideways as the page scrolls (GSAP ScrollTrigger scrub). */

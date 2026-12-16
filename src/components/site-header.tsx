@@ -42,12 +42,13 @@ export function SiteHeader({ lang, d }: { lang: Locale; d: Dict["nav"] }) {
             : "rounded-full border border-transparent bg-transparent text-navy"
         }`}
       >
-        {/* Brand wordmark */}
-        <Link href={home} className={`group flex shrink-0 items-center gap-2 no-underline ${scrolled ? "text-sheet" : "text-navy"}`} aria-label="Somprity">
-          <span className="font-display text-[1.55rem] leading-none">
-            {lang === "bn" ? "সম্প্রীতি" : "Somprity"}
-          </span>
-          <span className="size-1.5 translate-y-[1px] rounded-full bg-orange transition-transform duration-300 group-hover:scale-150" aria-hidden />
+        {/* Pure-SVG brand wordmark (outlined Tiro Bangla; reverse on scrolled navy capsule) */}
+        <Link href={home} className="group flex shrink-0 items-center no-underline">
+          <img
+            src={`/brand/Somprity-${lang}${scrolled ? "-Reverse" : ""}.svg`}
+            alt={lang === "bn" ? "সম্প্রীতি" : "Somprity"}
+            className="h-8 w-auto transition-transform duration-300 group-hover:scale-[1.03]"
+          />
         </Link>
 
         {/* Center desktop nav with sliding active capsule */}

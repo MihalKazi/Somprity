@@ -331,24 +331,18 @@ Nov 2026: data collection + website. Dec 2026: reels + blogs. Jan 2027: completi
 
 **2026-12-15 (session 1, end):** Design switched to "One baseline" (five scripts, see §4). Hero = one screen on all sizes, whole deck painting, feathered. Site-wide paper background (`public/art/paper.webp`). Map draw-in waits for viewport, slowed. Faith & Facts scripture cards = hand-drawn SVG line art per faith (`src/components/faith-art.tsx`) with draw-in. Next: user review of faith art + remaining sections in new style, then Phase 0 git commit, Phase 3 Supabase.
 
-### Pending after image-generation quota reset (`HTTP 429` on 2026-12-16)
+### Watercolor art refresh (completed 2026-12-16)
 
-All 9 already generated & wired:
+All 18 custom illustrations generated, visually verified, converted to WebP & wired:
 - `public/art/faith-{islam,hindu,buddhist,christian}-v3.webp` (`src/components/faith-art.tsx`)
 - `public/art/fact-step-{claim,check,context,faiths}.webp` (`src/components/home/fact-story.tsx`)
 - `public/art/fact-mock-photo.webp` (`src/components/home/fact-story.tsx`)
+- `public/art/ledger-books.webp` (`src/components/home/debunk-ledger.tsx`)
+- `public/art/harmony-courtyard.webp` (`src/components/home/harmony.tsx`)
+- `public/art/resources-reading.webp` (`src/components/home/resources.tsx`, `src/app/[lang]/page.tsx`)
+- `public/art/footer-skyline.webp` (`src/components/site-footer.tsx`)
+- `public/art/reel-{youth,story,neighbours,river}.webp` (`src/components/home/filmstrip.tsx`, `src/app/[lang]/page.tsx`)
+- `public/art/side-gutter.webp` (`src/components/margin-gutters.tsx`, BBS-inspired stitched dashed line-art)
 
-Still to generate (match `#f6eddd` cream cotton paper, navy ink linework, teal/vermilion/ochre/navy watercolor washes, `mix-blend-multiply`):
-- [ ] **Ledger books vignette** (`1:1`) → replace `public/art/v-books.webp` in `src/components/home/debunk-ledger.tsx`
-- [ ] **Harmony courtyard festival table** (`4:3`) → replace `public/art/faiths-map.webp` in `src/components/home/harmony.tsx` (Eid semai, Puja naru, Christmas cake, Probarona lanterns)
-- [ ] **Resources veranda reading corner** (`4:3`) → replace `public/art/community-books.webp` in `src/components/home/resources.tsx`
-- [ ] **Footer riverside dawn panorama** (`16:9`) → replace `public/art/desk-band.webp` in `src/components/site-footer.tsx`
-- [ ] **Filmstrip reel frames (4× `3:2`)** → replace in `src/components/home/filmstrip.tsx`:
-  - `youth-table.webp` (diverse BD students filming a reel on tripod)
-  - `reel-photos.webp` (hands framing festive evening street on phone)
-  - `community-board.webp` (neighbours sharing festival sweets at doorway)
-  - `polaroid-river.webp` (golden-hour wooden country boats on Padma/Meghna)
-- [ ] **Campaign chapter vignette** (`3:2`) → replace reused `fact-step-faiths.webp` on row 2 of the home chapter index (`src/app/[lang]/page.tsx`)
-- [ ] **Stitched side-gutter line-art panels** (optional, tall monochrome dashed BD cultural/harmony illustrations) → upgrade `src/components/margin-gutters.tsx`
-- [ ] **Cleanup** unused superseded files in `public/art/`: `faith-{islam,hindu,buddhist,christian}.webp`, `faith-*-v2.webp`, `hero-people.{webp,avif}`, `hero-people-m.{webp,avif}`, `polaroid-alley.*`, `v-claim.*`, `v-check.*`, `v-faiths.*`
+Optional cleanup: remove unused superseded files in `public/art/`.
 

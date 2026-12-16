@@ -37,12 +37,16 @@ export function SiteFooter({ lang, d }: { lang: Locale; d: Dict }) {
         </div>
       </section>
 
-      <Image src="/art/desk-band.webp" alt="" width={1672} height={381} sizes="100vw" className="h-auto w-full opacity-90 mix-blend-multiply" aria-hidden />
+      <Image src="/art/footer-skyline.webp" alt="" width={1600} height={420} sizes="100vw" className="h-auto w-full opacity-95 mix-blend-multiply" aria-hidden />
 
       <div className="bg-navy text-sheet/80">
         <div className="mx-auto grid max-w-[90rem] gap-8 px-5 py-12 sm:px-8 md:grid-cols-[1fr_auto] lg:px-16">
           <div>
-            <p className="font-display text-[2rem] font-[900] leading-none text-sheet">{lang === "bn" ? "সম্প্রীতি" : "Somprity"}</p>
+            <img
+              src={`/brand/Somprity-${lang}-Reverse.svg`}
+              alt={lang === "bn" ? "সম্প্রীতি" : "Somprity"}
+              className="h-9 w-auto"
+            />
             <p className="hand mt-3 text-[1.25rem] text-orange">{d.footer.tagline}</p>
             <p className="mt-4 text-[0.95rem]">{d.footer.built}</p>
           </div>

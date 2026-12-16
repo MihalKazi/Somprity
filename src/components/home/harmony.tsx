@@ -6,14 +6,11 @@ export function Harmony({ d }: { d: Dict["harmony"] }) {
   return (
     <section aria-labelledby="harmony-title" className="relative overflow-hidden bg-teal-wash py-20 lg:py-28">
       <div className="mx-auto grid max-w-[90rem] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:px-16">
-        <figure className="settle-tilt relative" style={{ ["--tilt" as string]: "-1.5deg" }}>
-          <div className="polaroid">
-            <span className="tape -top-3 left-10 -rotate-3" aria-hidden />
-            <span className="tape -bottom-3 right-12 rotate-[4deg]" aria-hidden />
-            <Image src="/art/faiths-map.webp" alt="" width={1012} height={901} sizes="(min-width:1024px) 55vw, 92vw" className="h-auto w-full" />
-          </div>
+        <figure className="settle-tilt relative">
+          <Image src="/art/harmony-courtyard.webp" alt="" width={1000} height={750} sizes="(min-width:1024px) 55vw, 92vw" className="h-auto w-full mix-blend-multiply" />
         </figure>
         <div>
+          <img src="/brand/Somprity-Reveal.svg" alt="" className="mb-4 size-14" aria-hidden />
           <h2 id="harmony-title" className="settle text-[clamp(2.4rem,4.6vw,4.2rem)] leading-[1.1] text-teal-deep">
             {d.title}
           </h2>

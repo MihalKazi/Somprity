@@ -37,11 +37,8 @@ export function Resources({ lang, d, posts }: { lang: Locale; d: Dict["resources
             ))}
           </ol>
         </div>
-        <figure className="settle-tilt relative hidden self-center lg:block" style={{ ["--tilt" as string]: "3deg" }}>
-          <div className="polaroid">
-            <span className="tape -top-3 left-1/2 -translate-x-1/2 rotate-2" aria-hidden />
-            <Image src="/art/community-books.webp" alt="" width={1112} height={941} sizes="30vw" className="h-auto w-full" />
-          </div>
+        <figure className="settle-tilt relative hidden self-center lg:block">
+          <Image src="/art/resources-reading.webp" alt="" width={960} height={720} sizes="30vw" className="h-auto w-full mix-blend-multiply" />
         </figure>
       </div>
     </section>

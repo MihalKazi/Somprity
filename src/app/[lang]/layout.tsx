@@ -10,6 +10,7 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollChoreography } from "@/components/scroll-choreography";
 import { ScrollTop } from "@/components/scroll-top";
 import { MarginGutters } from "@/components/margin-gutters";
+import { IntroSplash } from "@/components/intro-splash";
 import { InkFilters } from "@/components/ink-filters";
 
 // Display: Tiro Bangla (Tiro's Bangla, Devanagari and Latin were drawn to sit together).
@@ -48,6 +49,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       <body className="min-h-dvh antialiased">
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <InkFilters />
+        <IntroSplash lang={lang} />
         <MarginGutters />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded focus:bg-navy focus:px-4 focus:py-2 focus:text-sheet">
           {d.nav.skip}
