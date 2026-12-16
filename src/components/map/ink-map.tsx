@@ -239,6 +239,7 @@ export function InkMap({
     }
     gsap.registerPlugin(DrawSVGPlugin);
     let io: IntersectionObserver | undefined;
+    let onIntroDone: (() => void) | undefined;
     const ctx = gsap.context(() => {
       // Built paused: `.from` renders the hidden start state now, playback waits until the map is on screen.
       const tl = gsap.timeline({ paused: true, defaults: { ease: "expo.out" } });
@@ -249,20 +250,32 @@ export function InkMap({
         .from(".river", { drawSVG: "0%", duration: 1.5, ease: "power1.inOut", stagger: 0.04, clearProps: "strokeDasharray,strokeDashoffset" }, 1.1)
         // pins start dropping once the wash has mostly settled
         .call(() => setDrawn(true), [], 1.9);
+      let inView = false;
+      let started = false;
+      const tryPlay = () => {
+        if (started || !inView || document.documentElement.dataset.intro === "playing") return;
+        started = true;
+        tl.play();
+        io?.disconnect();
+        window.removeEventListener("somprity:intro-done", tryPlay);
+      };
+      onIntroDone = tryPlay;
       io = new IntersectionObserver(
         ([e]) => {
           if (e.isIntersecting) {
-            tl.play();
-            io?.disconnect();
+            inView = true;
+            tryPlay();
           }
         },
         { threshold: 0.35 },
       );
+      window.addEventListener("somprity:intro-done", tryPlay);
       io.observe(svg);
     }, svg);
     svg.dataset.drawn = "1";
     return () => {
       io?.disconnect();
+      if (onIntroDone) window.removeEventListener("somprity:intro-done", onIntroDone);
       ctx.revert();
     };
   }, [reduce]);

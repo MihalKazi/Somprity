@@ -46,7 +46,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const d = getDictionary(lang);
   return (
     <html lang={lang} suppressHydrationWarning className={`${tiro.variable} ${anek.variable} ${amiri.variable} ${deva.variable} ${brahmi.variable}`}>
-      <body className="min-h-dvh antialiased">
+      <body className="min-h-dvh antialiased" suppressHydrationWarning>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <InkFilters />
         <IntroSplash lang={lang} />

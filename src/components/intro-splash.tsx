@@ -21,10 +21,15 @@ export function IntroSplash({ lang }: { lang: Locale }) {
   const [show, setShow] = useState(false);
   const [msgIdx, setMsgIdx] = useState(0);
 
-  const dismiss = () => setShow(false);
+  const dismiss = () => {
+    delete document.documentElement.dataset.intro;
+    window.dispatchEvent(new Event("somprity:intro-done"));
+    setShow(false);
+  };
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.documentElement.dataset.intro = "playing";
     setShow(true);
     setMsgIdx(0);
     const t1 = window.setTimeout(() => setMsgIdx(1), 2200);
@@ -35,6 +40,7 @@ export function IntroSplash({ lang }: { lang: Locale }) {
       window.clearTimeout(t1);
       window.clearTimeout(t2);
       window.clearTimeout(tEnd);
+      delete document.documentElement.dataset.intro;
     };
   }, []);
 
